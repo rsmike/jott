@@ -290,6 +290,31 @@ enum SelfTest {
         editor.appendPasted("second\n")
         expectText("AutoPaste adds each copy on its own line", "start\ncopied text\nsecond\n")
 
+        // Escape: the find bar goes first, then the window.
+        let panel = view.window as? NotePanel
+        let couldTakeKeys = panel?.refusesKey
+        panel?.refusesKey = true
+        let onEscape = editor.onEscape
+        var escapes = 0
+        editor.onEscape = { escapes += 1 }
+        load("find me")
+        view.cancelOperation(nil)
+        check("Escape with nothing else open is passed on to hide the window", escapes == 1, "got \(escapes)")
+        let showFind = NSMenuItem()
+        showFind.tag = NSTextFinder.Action.showFindInterface.rawValue
+        view.performTextFinderAction(showFind)
+        check("Cmd+F opens the find bar", editor.scrollView.isFindBarVisible)
+        view.cancelOperation(nil)
+        check("Escape with the find bar open closes it and nothing else", !editor.scrollView.isFindBarVisible && escapes == 1, "visible \(editor.scrollView.isFindBarVisible), escapes \(escapes)")
+        view.cancelOperation(nil)
+        check("Escape again is passed on", escapes == 2, "got \(escapes)")
+        view.setMarkedText("´", selectedRange: NSRange(location: 1, length: 0), replacementRange: view.selectedRange())
+        view.cancelOperation(nil)
+        check("Escape while an input method is composing is left alone", escapes == 2, "got \(escapes)")
+        view.unmarkText()
+        editor.onEscape = onEscape
+        if let couldTakeKeys { panel?.refusesKey = couldTakeKeys }
+
         print(failures == 0 ? "SELFTEST PASSED" : "SELFTEST FAILED (\(failures))")
         return failures == 0
     }

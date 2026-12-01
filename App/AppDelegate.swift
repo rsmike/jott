@@ -54,7 +54,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         editor.onSelectionChange = { [weak self] stats in self?.barState.selection = stats }
         editor.onTextChange = { [weak self] text in self?.model.updateCurrentText(text) }
         editor.onSwipe = { [weak self] direction in self?.navigate(direction) }
-        editor.onEscape = { [weak self] in self?.setAutoPaste(false) }
+        editor.onEscape = { [weak self] in self?.hideWindow() }
         editor.onLocalCopy = { [weak self] in self?.clipboard.ignoreCurrentContents() }
         editor.onCopyWholeNote = { [weak self] in self?.barState.show("Note copied", for: 1.6) }
         // Cutting a whole note is "done with this, take it elsewhere": the

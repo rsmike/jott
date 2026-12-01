@@ -7,7 +7,7 @@ Jott is a floating plain-text scratchpad for macOS. This is the whole of it; any
 - One floating window: always on top, on every Space, over full-screen apps. No other window modes.
 - No Dock icon and no menu bar icon. Opening Jott again from Spotlight or a launcher shows the window, in case the hotkey is ever taken by another app.
 - Jott is meant to stay running, so Cmd+Q asks first. Esc cancels; a second Cmd+Q or a click on Quit quits. Logging out or restarting the Mac is not held up.
-- Global hotkey, default Option+A, rebindable. It shows the window and gives it the keyboard; pressed while the window is on screen, it hides it, whether or not the window has the keyboard. Cmd+W also hides.
+- Global hotkey, default Option+A, rebindable. It shows the window and gives it the keyboard; pressed while the window is on screen, it hides it, whether or not the window has the keyboard. Cmd+W also hides, and so does Esc while typing in the note; with the find bar open, Esc closes that first.
 - The window takes the keyboard without making Jott the active app, so hiding it returns focus to the app that was in front.
 - The window is the note and nothing else. The text fills it edge to edge, and fades out at the top where it scrolls under the bar's strip.
 - Resizable; size and position are remembered. Dragged by its top strip.
@@ -60,7 +60,7 @@ Text stays exactly as typed. Markers remain visible, dimmed, and the text they m
 
 ## AutoPaste
 
-- Turned on and off with its button in the bar; Esc also turns it off.
+- Turned on and off with its button in the bar.
 - While on, every piece of text copied anywhere is appended to the end of the note it was started on, as plain text on its own line.
 - Copies made inside Jott are ignored, and so are entries a password manager marks as concealed.
 - It keeps running while the window is hidden and turns off when the app quits.

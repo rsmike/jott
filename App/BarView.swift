@@ -102,7 +102,7 @@ struct BarContent: View {
             .buttonStyle(.glassProminent)
             .tint(.green)
             .buttonBorderShape(.circle)
-            .help("AutoPaste is on: everything you copy is added to this note. Click or press Esc to stop.")
+            .help("AutoPaste is on: everything you copy is added to this note. Click to stop.")
         } else {
             Button(action: actions.toggleAutoPaste) {
                 Image(systemName: "doc.on.clipboard")

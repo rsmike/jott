@@ -100,9 +100,12 @@ final class JottTextView: NSTextView {
         }
     }
 
-    /// Escape. NSTextView would otherwise open the completion list.
+    /// Escape puts away whatever is in front. NSTextView would otherwise
+    /// open the completion list.
     override func cancelOperation(_ sender: Any?) {
-        editor?.onEscape?()
+        // While an input method is composing, Escape is its to deal with.
+        guard !hasMarkedText() else { return }
+        editor?.escape()
     }
 
     override func mouseDown(with event: NSEvent) {
@@ -346,6 +349,7 @@ final class EditorController: NSObject, NSTextViewDelegate, NSTextStorageDelegat
     /// The note's text after every edit made in the text view.
     var onTextChange: ((String) -> Void)?
     var onSwipe: ((SwipeDirection) -> Void)?
+    /// Escape was pressed with nothing nearer to put away.
     var onEscape: (() -> Void)?
     /// The text view just wrote to the clipboard.
     var onLocalCopy: (() -> Void)?
@@ -639,6 +643,18 @@ final class EditorController: NSObject, NSTextViewDelegate, NSTextStorageDelegat
         else { return }
         textView.breakUndoCoalescing()
         textView.apply(edit)
+    }
+
+    /// Escape closes the find bar if it is open; otherwise it is for the
+    /// window to act on.
+    func escape() {
+        if scrollView.isFindBarVisible {
+            let hide = NSMenuItem()
+            hide.tag = NSTextFinder.Action.hideFindInterface.rawValue
+            textView.performTextFinderAction(hide)
+        } else {
+            onEscape?()
+        }
     }
 
     /// AutoPaste adding a copied item to the note on screen. Goes through
